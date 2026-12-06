@@ -38,7 +38,7 @@ jobs:
           fetch-depth: 0   # 需要 before 提交做 diff；仓库本身很小
       - id: check
         run: |
-          CHANGED=$(git diff --name-only "${{ github.event.before }}" HEAD)
+          CHANGED=$(git diff --name-only "${{ github.event.before }}" HEAD 2>/dev/null || true)
           echo "$CHANGED"
           if echo "$CHANGED" | grep -qE '^(scripts|devices|config|kernels)/|^\.gitmodules$|^\.github/workflows/build\.yml$'; then
             echo "code=true" >> "$GITHUB_OUTPUT"
