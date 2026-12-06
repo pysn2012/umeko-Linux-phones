@@ -1,5 +1,5 @@
 diff --git a/drivers/power/reset/qcom-pon.c b/drivers/power/reset/qcom-pon.c
-index 1344b361a..b4388dcb7 100644
+index 1344b361a..c7526bd3a 100644
 --- a/drivers/power/reset/qcom-pon.c
 +++ b/drivers/power/reset/qcom-pon.c
 @@ -13,6 +13,8 @@
@@ -35,7 +35,7 @@ index 1344b361a..b4388dcb7 100644
  static int pm8916_pon_probe(struct platform_device *pdev)
  {
  	struct pm8916_pon *pon;
-@@ -80,6 +99,15 @@ static int pm8916_pon_probe(struct platform_device *pdev)
+@@ -80,6 +99,14 @@ static int pm8916_pon_probe(struct platform_device *pdev)
  		}
  	}
  
@@ -45,8 +45,7 @@ index 1344b361a..b4388dcb7 100644
 +					      pm8916_pon_poweroff,
 +					      pon);
 +	if (error)
-+		dev_err(&pdev->dev, "can't register poweroff handler
-+");
++		dev_err(&pdev->dev, "can't register poweroff handler\n");
 +
  	platform_set_drvdata(pdev, pon);
  
