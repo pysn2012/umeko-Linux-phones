@@ -30,7 +30,6 @@ jobs:
   # 这里用一个秒级 job 做门控：tag 发版和手动触发永远放行。
   changes:
     runs-on: ubuntu-24.04
-    if: github.event_name == 'push' && github.ref_type == 'branch'
     outputs:
       code: ${{ steps.check.outputs.code }}
     steps:
