@@ -17,6 +17,7 @@ chmod 755 /usr/local/lib/umeko/*.sh /usr/local/lib/umeko/webssh /usr/local/sbin/
 # vendored armhf binary (see devices/cancro.env), so autowebssh is enabled
 # here too.
 systemctl enable \
+    screen-off.service \
     umeko-modem-firmware.service \
     usb-gadget.service \
     ncm-serial.service \
