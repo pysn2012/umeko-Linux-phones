@@ -16,7 +16,8 @@ chmod 755 /usr/local/lib/umeko/*.sh /usr/local/lib/umeko/webssh /usr/local/sbin/
 # Same service set as wt88047 (see config/rootfs). webssh comes from the
 # vendored armhf binary (see devices/cancro.env), so autowebssh is enabled
 # here too.
-apt-get install -y evtest >/dev/null 2>&1
+apt-get update >/dev/null 2>&1 || true
+apt-get install -y evtest || echo 'WARNING: evtest install failed, volume-up monitor disabled'
 systemctl enable \
     screen-off.service \
     volume-up-monitor.service \
