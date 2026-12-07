@@ -1,0 +1,163 @@
+diff --git a/arch/arm/boot/dts/qcom/qcom-msm8974.dtsi b/arch/arm/boot/dts/qcom/qcom-msm8974.dtsi
+index 9362270a1..84b092d26 100644
+--- a/arch/arm/boot/dts/qcom/qcom-msm8974.dtsi
++++ b/arch/arm/boot/dts/qcom/qcom-msm8974.dtsi
+@@ -15,6 +15,11 @@ / {
+ 	#size-cells = <1>;
+ 	interrupt-parent = <&intc>;
+ 
++	restart@fc4ab000 {
++		compatible = "qcom,pshold";
++		reg = <0xfc4ab000 0x4>;
++	};
++
+ 	chosen { };
+ 
+ 	clocks {
+diff --git a/arch/arm/boot/dts/qcom/qcom-msm8974pro-xiaomi-cancro-mxt-640t.dts b/arch/arm/boot/dts/qcom/qcom-msm8974pro-xiaomi-cancro-mxt-640t.dts
+index eff15ac53..40e7fcfc4 100644
+--- a/arch/arm/boot/dts/qcom/qcom-msm8974pro-xiaomi-cancro-mxt-640t.dts
++++ b/arch/arm/boot/dts/qcom/qcom-msm8974pro-xiaomi-cancro-mxt-640t.dts
+@@ -173,14 +173,36 @@ &pm8941_wled {
+ 
+ 
+ //&pm8941_gpios {
+-//	gpio_keys_default: gpio-keys-active-state {
+-//		pins = "gpio2", "gpio5";
+-//		function = "normal";
+-//		input-enable;
+-//		bias-disable;
+-//		power-source = <PM8941_GPIO_S3>;
+-//	};
+-//};
++	gpio_keys_default: gpio-keys-active-state {
++		pins = "gpio2", "gpio5";
++		function = "normal";
++		input-enable;
++		bias-disable;
++		power-source = <PM8941_GPIO_S3>;
++	};
++};
++
++/ {
++	gpio-keys {
++		compatible = "gpio-keys";
++		pinctrl-names = "default";
++		pinctrl-0 = <&gpio_keys_default>;
++		autorepeat;
++
++		volume-up {
++			label = "volume_up";
++			gpios = <&pm8941_gpios 2 GPIO_ACTIVE_LOW>;
++			linux,code = <KEY_VOLUMEUP>;
++			debounce-interval = <15>;
++		};
++		volume-down {
++			label = "volume_down";
++			gpios = <&pm8941_gpios 5 GPIO_ACTIVE_LOW>;
++			linux,code = <KEY_VOLUMEDOWN>;
++			debounce-interval = <15>;
++		};
++	};
++};
+ 
+ &pm8941_vib {
+ 	status = "okay";
+diff --git a/arch/arm/boot/dts/qcom/qcom-msm8974pro-xiaomi-cancro-rmi4-70.dts b/arch/arm/boot/dts/qcom/qcom-msm8974pro-xiaomi-cancro-rmi4-70.dts
+index 9f418e165..e16f702ba 100644
+--- a/arch/arm/boot/dts/qcom/qcom-msm8974pro-xiaomi-cancro-rmi4-70.dts
++++ b/arch/arm/boot/dts/qcom/qcom-msm8974pro-xiaomi-cancro-rmi4-70.dts
+@@ -206,14 +206,36 @@ &pm8941_wled {
+ 
+ 
+ //&pm8941_gpios {
+-//	gpio_keys_default: gpio-keys-active-state {
+-//		pins = "gpio2", "gpio5";
+-//		function = "normal";
+-//		input-enable;
+-//		bias-disable;
+-//		power-source = <PM8941_GPIO_S3>;
+-//	};
+-//};
++	gpio_keys_default: gpio-keys-active-state {
++		pins = "gpio2", "gpio5";
++		function = "normal";
++		input-enable;
++		bias-disable;
++		power-source = <PM8941_GPIO_S3>;
++	};
++};
++
++/ {
++	gpio-keys {
++		compatible = "gpio-keys";
++		pinctrl-names = "default";
++		pinctrl-0 = <&gpio_keys_default>;
++		autorepeat;
++
++		volume-up {
++			label = "volume_up";
++			gpios = <&pm8941_gpios 2 GPIO_ACTIVE_LOW>;
++			linux,code = <KEY_VOLUMEUP>;
++			debounce-interval = <15>;
++		};
++		volume-down {
++			label = "volume_down";
++			gpios = <&pm8941_gpios 5 GPIO_ACTIVE_LOW>;
++			linux,code = <KEY_VOLUMEDOWN>;
++			debounce-interval = <15>;
++		};
++	};
++};
+ 
+ &pm8941_vib {
+ 	status = "okay";
+diff --git a/arch/arm/boot/dts/qcom/qcom-msm8974pro-xiaomi-cancro-rmi4-71.dts b/arch/arm/boot/dts/qcom/qcom-msm8974pro-xiaomi-cancro-rmi4-71.dts
+index 8a6b3e8e5..11d25c09e 100644
+--- a/arch/arm/boot/dts/qcom/qcom-msm8974pro-xiaomi-cancro-rmi4-71.dts
++++ b/arch/arm/boot/dts/qcom/qcom-msm8974pro-xiaomi-cancro-rmi4-71.dts
+@@ -171,14 +171,36 @@ &pm8941_coincell {
+ 
+ 
+ //&pm8941_gpios {
+-//	gpio_keys_default: gpio-keys-active-state {
+-//		pins = "gpio2", "gpio5";
+-//		function = "normal";
+-//		input-enable;
+-//		bias-disable;
+-//		power-source = <PM8941_GPIO_S3>;
+-//	};
+-//};
++	gpio_keys_default: gpio-keys-active-state {
++		pins = "gpio2", "gpio5";
++		function = "normal";
++		input-enable;
++		bias-disable;
++		power-source = <PM8941_GPIO_S3>;
++	};
++};
++
++/ {
++	gpio-keys {
++		compatible = "gpio-keys";
++		pinctrl-names = "default";
++		pinctrl-0 = <&gpio_keys_default>;
++		autorepeat;
++
++		volume-up {
++			label = "volume_up";
++			gpios = <&pm8941_gpios 2 GPIO_ACTIVE_LOW>;
++			linux,code = <KEY_VOLUMEUP>;
++			debounce-interval = <15>;
++		};
++		volume-down {
++			label = "volume_down";
++			gpios = <&pm8941_gpios 5 GPIO_ACTIVE_LOW>;
++			linux,code = <KEY_VOLUMEDOWN>;
++			debounce-interval = <15>;
++		};
++	};
++};
+ 
+ &pm8941_vib {
+ 	status = "okay";
