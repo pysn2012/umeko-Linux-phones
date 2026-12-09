@@ -2,6 +2,11 @@ name: build
 
 on:
   workflow_dispatch:
+    inputs:
+      pack_version:
+        description: "Package version string (e.g. v1.0). Default: ref name."
+        required: false
+        type: string
   push:
     branches: [main]
     tags: ["v*"]
@@ -18,7 +23,7 @@ env:
   # Combined extlinux package: one kernel/rootfs serving all listed devices
   # (fdtdir boot; lk2nd/lk1st picks the dtb per device).
   DEVICE_ENVS_EXTLINUX: devices/wt88047.env devices/vivo-y23l.env
-  PACK_VERSION: ${{ github.ref_name }}
+  PACK_VERSION: ${{ github.event.inputs.pack_version || github.ref_name }}
   # CI builds the base package only. buffyboard (on-screen keyboard) is slow
   # to compile under qemu; local builds can enable it via BUFFYBOARD=1
   # (payload is then cached in .cache/ for fast rebuilds). See docs/build.md.
