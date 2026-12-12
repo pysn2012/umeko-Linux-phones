@@ -20,7 +20,7 @@ index eff15ac53..50dc95442 100644
 +		pins = "gpio2", "gpio5";
 +		function = "normal";
 +		input-enable;
-+		bias-disable;
++		bias-pull-up;
 +		power-source = <PM8941_GPIO_S3>;
 +	};
 +};
@@ -34,13 +34,13 @@ index eff15ac53..50dc95442 100644
 +
 +		volume-up {
 +			label = "volume_up";
-+			gpios = <&pm8941_gpios 2 GPIO_ACTIVE_LOW>;
++			gpios = <&pm8941_gpios 5 GPIO_ACTIVE_LOW>;
 +			linux,code = <KEY_VOLUMEUP>;
 +			debounce-interval = <15>;
 +		};
 +		volume-down {
 +			label = "volume_down";
-+			gpios = <&pm8941_gpios 5 GPIO_ACTIVE_LOW>;
++			gpios = <&pm8941_gpios 2 GPIO_ACTIVE_LOW>;
 +			linux,code = <KEY_VOLUMEDOWN>;
 +			debounce-interval = <15>;
 +		};
@@ -71,7 +71,7 @@ index 9f418e165..d9e0f6bbd 100644
 +		pins = "gpio2", "gpio5";
 +		function = "normal";
 +		input-enable;
-+		bias-disable;
++		bias-pull-up;
 +		power-source = <PM8941_GPIO_S3>;
 +	};
 +};
@@ -85,13 +85,13 @@ index 9f418e165..d9e0f6bbd 100644
 +
 +		volume-up {
 +			label = "volume_up";
-+			gpios = <&pm8941_gpios 2 GPIO_ACTIVE_LOW>;
++			gpios = <&pm8941_gpios 5 GPIO_ACTIVE_LOW>;
 +			linux,code = <KEY_VOLUMEUP>;
 +			debounce-interval = <15>;
 +		};
 +		volume-down {
 +			label = "volume_down";
-+			gpios = <&pm8941_gpios 5 GPIO_ACTIVE_LOW>;
++			gpios = <&pm8941_gpios 2 GPIO_ACTIVE_LOW>;
 +			linux,code = <KEY_VOLUMEDOWN>;
 +			debounce-interval = <15>;
 +		};
@@ -122,7 +122,7 @@ index 8a6b3e8e5..5fa2a5599 100644
 +		pins = "gpio2", "gpio5";
 +		function = "normal";
 +		input-enable;
-+		bias-disable;
++		bias-pull-up;
 +		power-source = <PM8941_GPIO_S3>;
 +	};
 +};
@@ -136,13 +136,13 @@ index 8a6b3e8e5..5fa2a5599 100644
 +
 +		volume-up {
 +			label = "volume_up";
-+			gpios = <&pm8941_gpios 2 GPIO_ACTIVE_LOW>;
++			gpios = <&pm8941_gpios 5 GPIO_ACTIVE_LOW>;
 +			linux,code = <KEY_VOLUMEUP>;
 +			debounce-interval = <15>;
 +		};
 +		volume-down {
 +			label = "volume_down";
-+			gpios = <&pm8941_gpios 5 GPIO_ACTIVE_LOW>;
++			gpios = <&pm8941_gpios 2 GPIO_ACTIVE_LOW>;
 +			linux,code = <KEY_VOLUMEDOWN>;
 +			debounce-interval = <15>;
 +		};
