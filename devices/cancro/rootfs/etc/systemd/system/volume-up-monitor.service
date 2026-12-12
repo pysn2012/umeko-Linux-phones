@@ -1,10 +1,10 @@
 [Unit]
-Description=Volume-up key: toggle display backlight
+Description=Volume keys: toggle display backlight
 After=multi-user.target
 
 [Service]
 Type=simple
-ExecStart=/bin/sh -c 'evtest /dev/input/event1 2>/dev/null | while read line; do echo "$line" | grep -q "KEY_VOLUMEUP.*value 1" && /usr/local/sbin/toggle-screen.sh; done'
+ExecStart=/bin/sh -c 'stdbuf -oL -eL evtest /dev/input/event1 2>/dev/null | while IFS= read -r line; do case "$line" in *KEY_VOLUMEUP*"value 1"*|*KEY_VOLUMEDOWN*"value 1"*) /usr/local/sbin/toggle-screen.sh ;; esac; done'
 Restart=always
 
 [Install]
